@@ -1,27 +1,24 @@
-import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ShoppingBag, Sparkles } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowDown, Award, CheckCircle2, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useCart } from '@/contexts/CartContext';
 import { useStoreCatalog } from '@/contexts/StoreCatalogContext';
 import { formatEgp } from '@/utils/currency';
 import { cn } from '@/utils/cn';
 
-interface ShowcaseSlide {
+interface ShowcaseCardItem {
   id: string;
   stepNum: string;
-  tabLabel: string;
-  eyebrow: string;
-  titleBold: string;
-  titleLight: string;
-  description: string;
   badge: string;
+  title: string;
+  subtitle: string;
   priceEgp: number;
   compareAtEgp?: number;
   imageUrl: string;
   imageAlt: string;
   detailsPath: string;
   ctaLabel: string;
+  highlight?: boolean;
   onAdd: () => void;
 }
 
@@ -29,7 +26,6 @@ export function HeroScrollyStage() {
   const prefersReduced = useReducedMotion();
   const { addProduct, addOfferBundle } = useCart();
   const { products, offers } = useStoreCatalog();
-  const trackRef = useRef<HTMLDivElement>(null);
 
   const creatine =
     products.find((p) => p.productId === 'prod-creatine-oneshot' || p.slug.includes('creatine')) ??
@@ -39,265 +35,282 @@ export function HeroScrollyStage() {
     products[1];
   const bundle = offers[0];
 
-  const slides: ShowcaseSlide[] = [
+  const trioItems: ShowcaseCardItem[] = [
     {
       id: 'creatine',
       stepNum: '01',
-      tabLabel: 'APEX Creatine',
-      eyebrow: 'APEX CREATINE · ONE SHOT',
-      titleBold: 'أداء أقوى،',
-      titleLight: 'بدون أي تنازلات.',
-      description:
-        creatine?.shortDescriptionAr ??
-        'كرياتين مونوهيدرات نقي سريع الامتصاص في أكياس فردية 5 جم — جرعتك اليومية جاهزة في جيبك في أي مكان.',
       badge: creatine?.unitLabelAr ?? '15 كيس × 5 جم',
+      title: 'APEX Creatine One Shot',
+      subtitle:
+        creatine?.shortDescriptionAr ??
+        'كرياتين مونوهيدرات ميكرونايزد نقي 100% — جرعتك جاهزة في جيبك بدون سكوب أو فوضى.',
       priceEgp: creatine?.priceEgp ?? 400,
-      imageUrl: creatine?.images[0]?.url ?? '/campaign/hero-creatine-studio.png',
+      imageUrl: creatine?.images[0]?.url ?? '/campaign/prod-creatine-podium.png',
       imageAlt: creatine?.nameAr ?? 'APEX Creatine One Shot',
       detailsPath: `/products/${creatine?.slug ?? 'apex-creatine-one-shot'}`,
-      ctaLabel: `أضف للسلة · ${formatEgp(creatine?.priceEgp ?? 400)}`,
+      ctaLabel: 'أضف للسلة',
       onAdd: () => addProduct(creatine?.productId ?? 'prod-creatine-oneshot', 1),
     },
     {
       id: 'nadure',
       stepNum: '02',
-      tabLabel: 'Nadure Drops',
-      eyebrow: 'NADURE LIQUID SUCRALOSE',
-      titleBold: 'تحلية نقية،',
-      titleLight: 'بلا سعرات أو مرارة.',
-      description:
-        nadure?.shortDescriptionAr ??
-        'عبوة 15 مل مركّزة تكفي حتى 300 نقطة — طعم السكر الطبيعي لمشروباتك الساخنة والباردة وأنت في التنشيف أو الكيتو.',
       badge: nadure?.unitLabelAr ?? 'عبوة 15 مل · 300 نقطة',
+      title: 'Nadure Drops',
+      subtitle:
+        nadure?.shortDescriptionAr ??
+        'تحلية نقية بمذاق السكر الطبيعي لمشروباتك الساخنة والباردة بلا سعرات أو مرارة.',
       priceEgp: nadure?.priceEgp ?? 250,
-      imageUrl: nadure?.images[0]?.url ?? '/campaign/story-nadure-splash.png',
+      imageUrl: nadure?.images[0]?.url ?? '/campaign/prod-nadure-podium.png',
       imageAlt: nadure?.nameAr ?? 'Nadure Drops',
       detailsPath: `/products/${nadure?.slug ?? 'nadure-liquid-drops'}`,
-      ctaLabel: `أضف للسلة · ${formatEgp(nadure?.priceEgp ?? 250)}`,
+      ctaLabel: 'أضف للسلة',
       onAdd: () => addProduct(nadure?.productId ?? 'prod-nadure-drops', 1),
     },
     {
       id: 'bundle',
       stepNum: '03',
-      tabLabel: 'باكدج التوفير',
-      eyebrow: 'عرض الشهر الكامل',
-      titleBold: '30 شوت كاملة،',
-      titleLight: 'وتوفير 200 ج.م.',
-      description:
+      badge: 'الأوفر · وفر 200 ج.م',
+      title: 'باكدج الشهر الكامل',
+      subtitle:
         bundle?.descriptionAr ??
-        'احصل على باكدج علبتين APEX Creatine بسعر 600 ج.م بدلاً من 800 ج.م تكفيك شهر كامل من التمرين المتواصل.',
-      badge: bundle?.unitLabelAr ?? 'علبتان · خصم 25%',
+        'علبتان APEX Creatine One Shot (إجمالي 30 شوت تكفي شهراً كاملاً بأفضل قيمة).',
       priceEgp: bundle?.discountedPriceEgp ?? 600,
       compareAtEgp: bundle?.originalPriceEgp ?? 800,
       imageUrl: bundle?.imageUrl ?? '/campaign/bundle-two-boxes-vip.png',
-      imageAlt: bundle?.titleAr ?? 'باكدج التوفير APEX Creatine',
+      imageAlt: bundle?.titleAr ?? 'باكدج الشهر الكامل APEX Creatine',
       detailsPath: '/shop?filter=bundles',
-      ctaLabel: `اطلب الباكدج · ${formatEgp(bundle?.discountedPriceEgp ?? 600)}`,
+      ctaLabel: 'اطلب الباكدج',
+      highlight: true,
       onAdd: () => addOfferBundle(bundle?.offerId ?? 'offer-creatine-bundle', 1),
     },
   ];
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const current = slides[activeIndex] ?? slides[0];
-
-  const goPrev = () => setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  const goNext = () => setActiveIndex((prev) => (prev + 1) % slides.length);
-
   return (
-    <section
-      aria-label="أبرز منتجات وباقات APEX"
-      className="bg-bg-commerce pt-24 sm:pt-28 pb-10 border-b border-border-hairline"
-    >
-      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 space-y-6">
-        {/* Top Switcher Bar + Smooth Next/Prev Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {slides.map((slide, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-pressed={active}
-                  className={cn(
-                    'inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
-                    active
-                      ? 'bg-apex-obsidian text-bg-commerce shadow-sm'
-                      : 'border border-border-hairline bg-bg-surface text-ink-secondary hover:text-ink-primary',
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'font-sans text-[11px]',
-                      active ? 'text-apex-gold' : 'text-ink-muted',
-                    )}
-                  >
-                    {slide.stepNum}
-                  </span>
-                  <span>{slide.tabLabel}</span>
-                </button>
-              );
-            })}
-          </div>
+    <div className="bg-bg-commerce border-b border-border-hairline">
+      {/* 1. High-Impact Editorial Brand Opening Hook (120fps GPU, Zero Scroll Trap) */}
+      <section
+        aria-label="افتتاحية متجر APEX"
+        className="relative overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16"
+      >
+        {/* Subtle Warm Atmospheric Radial Accent */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 start-[-10%] h-[420px] w-[420px] rounded-full bg-apex-gold/12 blur-3xl"
+        />
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="المنتج السابق"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-hairline bg-bg-surface text-ink-primary hover:bg-bg-card cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="المنتج التالي"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-hairline bg-bg-surface text-ink-primary hover:bg-bg-card cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Smooth GPU Featured Stage (Zero Canvas / Zero Scroll-Hijacking) */}
-        <div className="overflow-hidden rounded-[28px] border border-border-hairline bg-bg-surface shadow-[0_18px_50px_rgba(22,20,18,0.06)]">
-          <AnimatePresence mode="wait">
+        <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-12 items-center">
+            {/* Editorial Brand Hook Copy */}
             <motion.div
-              key={current.id}
-              initial={prefersReduced ? false : { opacity: 0.2, y: 8 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? undefined : { opacity: 0.2, y: -8 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] items-center"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-6 order-2 lg:order-1"
             >
-              {/* Copy & Actions */}
-              <div className="p-6 sm:p-10 lg:p-12 space-y-5 order-2 md:order-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="eyebrow-rule text-[10px] sm:text-[11px] font-medium text-apex-gold-deep uppercase">
-                    {current.eyebrow}
-                  </p>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-creatine-tint px-2.5 py-0.5 text-[11px] font-medium text-apex-gold-deep">
-                    <Sparkles className="h-3 w-3" />
-                    {current.badge}
-                  </span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-[46px] leading-[1.12] tracking-[-0.02em] text-ink-primary">
-                  <span className="font-semibold block">{current.titleBold}</span>
-                  <span className="font-light text-ink-secondary block">{current.titleLight}</span>
-                </h1>
-
-                <p className="max-w-[44ch] text-sm sm:text-[15px] leading-relaxed text-ink-secondary">
-                  {current.description}
-                </p>
-
-                <div className="flex flex-wrap items-baseline gap-3">
-                  <span className="text-2xl font-bold text-ink-primary">
-                    {formatEgp(current.priceEgp)}
-                  </span>
-                  {current.compareAtEgp ? (
-                    <span className="text-sm text-ink-muted line-through">
-                      {formatEgp(current.compareAtEgp)}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={current.onAdd}
-                    className="inline-flex items-center gap-2 rounded-full bg-apex-obsidian px-6 py-3 text-xs sm:text-sm font-semibold text-bg-commerce shadow-sm transition-transform duration-150 hover:bg-apex-charcoal active:scale-[0.98] cursor-pointer"
-                  >
-                    <ShoppingBag className="h-4 w-4 text-apex-gold" />
-                    <span>{current.ctaLabel}</span>
-                  </button>
-
-                  <Link
-                    to={current.detailsPath}
-                    className="rounded-full border border-border-hairline bg-bg-commerce px-5 py-3 text-xs sm:text-sm font-medium text-ink-primary hover:bg-white transition-colors"
-                  >
-                    التفاصيل الكاملة
-                  </Link>
-                </div>
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-apex-bronze/30 bg-creatine-tint/80 px-3.5 py-1.5 text-[11px] font-semibold text-apex-gold-deep">
+                <ShieldCheck className="h-3.5 w-3.5 text-apex-bronze shrink-0" />
+                <span>نقاء مخبري معتمد 100% · تقرير #87260211890</span>
               </div>
 
-              {/* Clean Studio Visual */}
-              <div className="relative aspect-[4/3] md:aspect-[4/3.6] bg-bg-card overflow-hidden order-1 md:order-2">
+              <h1 className="text-[36px] sm:text-5xl lg:text-[58px] leading-[1.08] tracking-[-0.025em] text-ink-primary">
+                <span className="font-semibold block">طاقتك الصافية،</span>
+                <span className="font-light text-ink-secondary block mt-1">
+                  بدون سكوب. بدون سكر.
+                </span>
+              </h1>
+
+              <p className="max-w-[46ch] text-sm sm:text-base lg:text-[17px] leading-relaxed text-ink-secondary">
+                مكملات ذكية مصممة ليومك السريع في الجيم والشغل:{' '}
+                <strong className="font-semibold text-ink-primary">أكياس كرياتين 5 جم</strong> جاهزة
+                في جيبك مع <strong className="font-semibold text-ink-primary">قطرات Nadure</strong>{' '}
+                الخالية من السعرات — بأعلى نقاء ومذاق متوازن بدون أي تنازلات.
+              </p>
+
+              {/* Strong Hook Actions */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => addOfferBundle(bundle?.offerId ?? 'offer-creatine-bundle', 1)}
+                  className="inline-flex items-center gap-2 rounded-full bg-apex-obsidian px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-bg-commerce shadow-[0_14px_30px_rgba(20,18,16,0.16)] transition-all duration-150 hover:bg-apex-charcoal active:scale-[0.98] cursor-pointer"
+                >
+                  <Sparkles className="h-4 w-4 text-apex-gold" />
+                  <span>اطلب باكدج الشهر · {formatEgp(bundle?.discountedPriceEgp ?? 600)}</span>
+                </button>
+
+                <a
+                  href="#flagship-trio"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-bg-surface px-5 py-3.5 text-xs sm:text-sm font-medium text-ink-primary hover:bg-white transition-colors"
+                >
+                  <span>تصفح المنتجات</span>
+                  <ArrowDown className="h-3.5 w-3.5 text-ink-secondary" />
+                </a>
+
+                <a
+                  href="#creatine-lab-report"
+                  className="inline-flex items-center gap-1.5 px-2 py-2 text-xs sm:text-[13px] font-medium text-apex-gold-deep underline underline-offset-4 hover:opacity-80"
+                >
+                  <Award className="h-3.5 w-3.5" />
+                  <span>التقرير المخبري</span>
+                </a>
+              </div>
+
+              {/* Concise Conversion Trust Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-border-hairline pt-5 text-[11px] sm:text-xs text-ink-secondary">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                  <span>نقاء 100% وخالٍ من الشوائب</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                  <span>دفع عند الاستلام أو إنستا باي</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                  <span>شحن لبني سويف والمحافظات</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Studio Visual Anchor */}
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="relative order-1 lg:order-2"
+            >
+              <div className="relative aspect-[4/3.6] sm:aspect-[4/3.8] overflow-hidden rounded-[30px] border border-border-hairline bg-bg-card shadow-[0_26px_70px_rgba(22,20,18,0.10)]">
                 <img
-                  src={current.imageUrl}
-                  alt={current.imageAlt}
+                  src="/campaign/hero-creatine-studio.png"
+                  alt="عبوة وأكياس APEX Creatine One Shot الفاخرة"
                   fetchPriority="high"
                   decoding="async"
                   className="h-full w-full object-cover"
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 via-black/15 to-transparent"
+                />
+                <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FCFBF9]/92 backdrop-blur-md px-4 py-3 border border-white/60 shadow-sm">
+                  <div>
+                    <p className="text-[10px] font-semibold text-apex-gold-deep uppercase tracking-wider">
+                      CERTIFIED FORMULA
+                    </p>
+                    <p className="text-xs sm:text-sm font-semibold text-ink-primary">
+                      5 جم كرياتين مونوهيدرات نقي في كل كيس
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addProduct(creatine?.productId ?? 'prod-creatine-oneshot', 1)}
+                    className="rounded-full bg-apex-obsidian px-4 py-1.5 text-[11px] font-semibold text-bg-commerce hover:bg-apex-charcoal cursor-pointer"
+                  >
+                    + {formatEgp(creatine?.priceEgp ?? 400)}
+                  </button>
+                </div>
               </div>
             </motion.div>
-          </AnimatePresence>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Silky Smooth 3-Product Showcase Trio (Desktop 3-Column Grid + Mobile Horizontal Snap) */}
+      <section
+        id="flagship-trio"
+        aria-label="المنتجات والباقة الأساسية"
+        className="mx-auto max-w-[1160px] px-5 sm:px-8 pb-12 sm:pb-14 pt-2 space-y-5"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow-rule text-[11px] font-medium text-ink-muted uppercase">
+              ESSENTIALS
+            </p>
+            <h2 className="mt-1 text-xl sm:text-2xl text-ink-primary">
+              <span className="font-semibold">المجموعة الأساسية.</span>{' '}
+              <span className="font-light text-ink-secondary">اختيارات جاهزة للطلب الفوري.</span>
+            </h2>
+          </div>
+          <Link
+            to="/shop"
+            className="text-xs font-semibold text-ink-primary underline underline-offset-4"
+          >
+            عرض المتجر الكامل
+          </Link>
         </div>
 
-        {/* Native Smooth Horizontal Swipe Track (3 Flagship Products) */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between text-[11px] text-ink-muted px-1">
-            <span>اختر أو مرّر بين المنتجات الثلاثة الرئيسية بسلاسة</span>
-            <Link to="/shop" className="font-medium text-ink-primary underline underline-offset-4">
-              عرض كل المتجر
-            </Link>
-          </div>
-          <div
-            ref={trackRef}
-            className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:pb-0 md:overflow-visible"
-          >
-            {slides.map((slide, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <article
-                  key={slide.id}
-                  onClick={() => setActiveIndex(idx)}
-                  className={cn(
-                    'w-[80vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-center rounded-[20px] border p-3.5 transition-all cursor-pointer flex items-center gap-3.5',
-                    active
-                      ? 'border-apex-obsidian/40 bg-white shadow-sm'
-                      : 'border-border-hairline bg-bg-surface hover:bg-white',
-                  )}
+        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-2 md:pb-0 md:overflow-visible">
+          {trioItems.map((item) => (
+            <article
+              key={item.id}
+              className={cn(
+                'group w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-center overflow-hidden rounded-[24px] border flex flex-col justify-between transition-shadow hover:shadow-md',
+                item.highlight
+                  ? 'border-apex-bronze/45 bg-creatine-tint/35'
+                  : 'border-border-hairline bg-bg-surface',
+              )}
+            >
+              <div>
+                <Link
+                  to={item.detailsPath}
+                  className="block aspect-[4/3] overflow-hidden bg-bg-card"
                 >
                   <img
-                    src={slide.imageUrl}
-                    alt={slide.imageAlt}
+                    src={item.imageUrl}
+                    alt={item.imageAlt}
                     loading="eager"
                     decoding="async"
-                    className="h-20 w-20 rounded-2xl object-cover bg-bg-card shrink-0"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-[10px] font-semibold text-apex-gold-deep">
-                      {slide.stepNum} · {slide.badge}
-                    </p>
-                    <h2 className="text-sm font-semibold text-ink-primary truncate">
-                      {slide.tabLabel}
-                    </h2>
-                    <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="text-xs font-bold text-ink-primary">
-                        {formatEgp(slide.priceEgp)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(ev) => {
-                          ev.stopPropagation();
-                          slide.onAdd();
-                        }}
-                        className="rounded-full bg-apex-obsidian px-3 py-1 text-[11px] font-medium text-bg-commerce hover:bg-apex-charcoal cursor-pointer"
-                      >
-                        + للسلة
-                      </button>
-                    </div>
+                </Link>
+
+                <div className="p-5 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold text-apex-gold-deep">{item.badge}</span>
+                    <span className="font-sans text-ink-muted">{item.stepNum}</span>
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                  <Link to={item.detailsPath} className="block">
+                    <h3 className="text-base sm:text-lg font-semibold text-ink-primary group-hover:text-apex-gold-deep transition-colors">
+                      {item.title}
+                    </h3>
+                  </Link>
+                  <p className="text-xs leading-relaxed text-ink-secondary line-clamp-2">
+                    {item.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-5 pb-5 pt-1 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-baseline gap-2 shrink-0">
+                  <span className="text-base sm:text-lg font-bold text-ink-primary whitespace-nowrap">
+                    {formatEgp(item.priceEgp)}
+                  </span>
+                  {item.compareAtEgp ? (
+                    <span className="text-xs text-ink-muted line-through whitespace-nowrap">
+                      {formatEgp(item.compareAtEgp)}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Link
+                    to={item.detailsPath}
+                    className="rounded-full border border-border-hairline bg-white px-3 py-2 text-[11px] font-medium text-ink-primary hover:bg-bg-card whitespace-nowrap"
+                  >
+                    التفاصيل
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={item.onAdd}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-apex-obsidian px-3.5 py-2 text-[11px] font-semibold text-bg-commerce hover:bg-apex-charcoal cursor-pointer whitespace-nowrap"
+                  >
+                    <ShoppingBag className="h-3.5 w-3.5 text-apex-gold shrink-0" />
+                    <span>{item.ctaLabel}</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

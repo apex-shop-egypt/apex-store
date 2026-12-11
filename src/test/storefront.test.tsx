@@ -97,12 +97,12 @@ describe('APEX Storefront Phase 2 Journeys', () => {
     ord.unmount();
   });
 
-  it('switches cleanly between top 3 hero showcases and displays Spam folder guidance on /auth/register', () => {
+  it('renders strong opening hero hook, 3-product essentials trio, and Spam folder guidance on /auth/register', () => {
     const home = renderStorefront('/');
-    fireEvent.click(screen.getByRole('button', { name: /02\s*Nadure Drops/i }));
-    expect(screen.getAllByText(/تحلية نقية/i).length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole('button', { name: /03\s*باكدج التوفير/i }));
-    expect(screen.getAllByText(/30 شوت كاملة/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { name: /طاقتك الصافية/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/المجموعة الأساسية/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Nadure Drops/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/باكدج الشهر الكامل/i).length).toBeGreaterThan(0);
     home.unmount();
 
     const auth = renderStorefront('/auth/register');
