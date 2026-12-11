@@ -190,23 +190,28 @@ export function ProductDetailsPage() {
         </div>
       </div>
 
-      {/* Campaign Close-Up Strip */}
-      {product.images.length >= 3 ? (
+      {/* Expanded Studio & Lifestyle Campaign Gallery */}
+      {product.images.length >= 2 ? (
         <section className="space-y-4 border-t border-border-hairline pt-12">
           <p className="eyebrow-rule text-[11px] font-medium text-ink-muted uppercase">
-            IN THE STUDIO
+            CAMPAIGN GALLERY
           </p>
-          <h2 className="text-2xl font-semibold text-ink-primary">تجربة المنتج عن قرب</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {product.images.slice(1, 3).map((img) => (
+          <h2 className="text-2xl font-semibold text-ink-primary">معرض الحملة والتفاصيل عن قرب</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {product.images.slice(1).map((img, i) => (
               <figure
-                key={img.fileId}
+                key={`${img.fileId}-${i}`}
                 className="overflow-hidden rounded-[22px] border border-border-hairline bg-bg-surface"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-bg-card">
-                  <img src={img.url} alt={img.altAr} className="h-full w-full object-cover" />
+                <div className="aspect-[4/3] overflow-hidden bg-bg-card">
+                  <img
+                    src={img.url}
+                    alt={img.altAr}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  />
                 </div>
-                <figcaption className="px-5 py-3 text-xs font-medium text-ink-secondary">
+                <figcaption className="px-4 py-3 text-xs font-medium text-ink-secondary">
                   {img.altAr}
                 </figcaption>
               </figure>

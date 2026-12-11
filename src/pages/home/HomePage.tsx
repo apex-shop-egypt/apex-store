@@ -29,32 +29,94 @@ const RITUAL_STEPS = [
   },
 ];
 
-const LOOKBOOK_CARDS = [
+const LOOKBOOK_CARDS: Array<{
+  id: string;
+  productTag: 'creatine' | 'nadure';
+  image: string;
+  eyebrow: string;
+  title: string;
+  caption: string;
+  ctaLabel: string;
+  to: string;
+}> = [
   {
-    id: 'lb-1',
-    image: '/campaign/prod-creatine-lifestyle.png',
-    eyebrow: 'في الجيم والتمرين',
-    title: 'جرعتك في جيبك قبل كل تمرين',
-    caption: 'أكياس محكمة الغلق سهلة الحمل في الجيب أو شنطة التمرين دون فوضى.',
+    id: 'lb-creatine-1',
+    productTag: 'creatine',
+    image: '/campaign/camp-creatine-pocket-edc.jpg',
+    eyebrow: 'APEX CREATINE · في الجيب',
+    title: '5 جرام جاهزة معك أينما كنت',
+    caption: 'احمل كيساً أو اثنين في جيبك أو شنطتك اليومية مع مفاتيحك بدون برطمان أو سكوب.',
     ctaLabel: 'اطلب Creatine',
     to: '/products/apex-creatine-one-shot',
   },
   {
-    id: 'lb-2',
-    image: '/campaign/story-nadure-splash.png',
-    eyebrow: 'نقاء التحلية',
-    title: 'قطرة واحدة تكفي كوباً كاملاً',
-    caption: 'حلاوة نقية من السكرالوز السائل بدون مرارة أو سعرات حرارية إضافية.',
+    id: 'lb-creatine-2',
+    productTag: 'creatine',
+    image: '/campaign/camp-creatine-gym-bottle.jpg',
+    eyebrow: 'APEX CREATINE · وقت التمرين',
+    title: 'ذوبان نقي في ثوانٍ بدون كلكعة',
+    caption: 'مسحوق ميكرونايزد 100% يمتزج بسرعة في زجاجة التمرين لتركيز وقوة عضلية مستمرة.',
+    ctaLabel: 'اطلب Creatine',
+    to: '/products/apex-creatine-one-shot',
+  },
+  {
+    id: 'lb-creatine-3',
+    productTag: 'creatine',
+    image: '/campaign/camp-creatine-macro-sachets.jpg',
+    eyebrow: 'APEX CREATINE · نقاء ميكرونايزد',
+    title: 'دقة الجرعة في كل كيس فردي',
+    caption: 'تغليف محكم يحمي جودة الكرياتين من الرطوبة ويضمن لك 5 جم صافية كل يوم.',
+    ctaLabel: 'عرض المواصفات',
+    to: '/products/apex-creatine-one-shot',
+  },
+  {
+    id: 'lb-creatine-4',
+    productTag: 'creatine',
+    image: '/campaign/prod-creatine-lifestyle.png',
+    eyebrow: 'APEX CREATINE · عملي وسريع',
+    title: 'للتمرين في الجيم أو السفر والشغل',
+    caption: 'حل ذكي للرياضيين والروتين المزدحم — افتح الكيس وابدأ فوراً بدون فوضى.',
+    ctaLabel: 'شاهد الباكدج الشهري',
+    to: '/shop?filter=bundles',
+  },
+  {
+    id: 'lb-nadure-1',
+    productTag: 'nadure',
+    image: '/campaign/camp-nadure-iced-coffee.jpg',
+    eyebrow: 'NADURE DROPS · القهوة المثلجة',
+    title: 'قهوتك المثلجة بطعم السكر بلا سعرات',
+    caption: 'أضف قطرة أو قطرتين لمشروبك البارد واستمتع بمذاق متوازن دون تخريب الدايت.',
     ctaLabel: 'اطلب Nadure',
     to: '/products/nadure-liquid-drops',
   },
   {
-    id: 'lb-3',
+    id: 'lb-nadure-2',
+    productTag: 'nadure',
+    image: '/campaign/camp-nadure-macro-dropper.jpg',
+    eyebrow: 'NADURE DROPS · نقطة واحدة تكفي',
+    title: 'تحلية نقية بدون أي مرارة لاحقة',
+    caption: 'تركيبة سكرالوز سائل عالية التركيز تذوب لحظياً بدون ترسيب أو طعم معدني.',
+    ctaLabel: 'اطلب Nadure',
+    to: '/products/nadure-liquid-drops',
+  },
+  {
+    id: 'lb-nadure-3',
+    productTag: 'nadure',
+    image: '/campaign/camp-nadure-keto-breakfast.jpg',
+    eyebrow: 'NADURE DROPS · دايت وكيتو',
+    title: 'رفيق الفطار الصحي والشوفان والزبادي',
+    caption: '300 نقطة في عبوة 15 مل اقتصادية تكفي شهوراً للوجبات والمشروبات اليومية.',
+    ctaLabel: 'استكشف Nadure',
+    to: '/products/nadure-liquid-drops',
+  },
+  {
+    id: 'lb-nadure-4',
+    productTag: 'nadure',
     image: '/campaign/story-lifestyle-ritual.png',
-    eyebrow: 'الروتين المتكامل',
-    title: 'قهوة الصباح + كرياتين التمرين',
-    caption: 'ثنائي يومي ذكي مصمم للحفاظ على أدائك ونظامك الغذائي بأبسط شكل.',
-    ctaLabel: 'تصفح المتجر',
+    eyebrow: 'NADURE + CREATINE · الروتين الكامل',
+    title: 'صباحك الصحي وطاقة تمرينك معاً',
+    caption: 'الجمع بين الطاقة والتحلية النظيفة بأبسط خطوات يومية متسقة مع أهدافك.',
+    ctaLabel: 'تصفح كل المنتجات',
     to: '/shop',
   },
 ];
@@ -65,6 +127,7 @@ export function HomePage() {
   const [openFaqId, setOpenFaqId] = useState<string>(DEV_FAQS[0]?.id ?? '');
   const [creatineImgIdx, setCreatineImgIdx] = useState(0);
   const [nadureImgIdx, setNadureImgIdx] = useState(0);
+  const [lookbookFilter, setLookbookFilter] = useState<'all' | 'creatine' | 'nadure'>('all');
 
   const creatineProduct =
     products.find((p) => p.productId === 'prod-creatine-oneshot' || p.slug.includes('creatine')) ??
@@ -94,21 +157,26 @@ export function HomePage() {
                       className="h-full w-full object-cover transition-all duration-500"
                     />
                   </div>
-                  <div className="flex gap-2.5">
-                    {creatineProduct.images.slice(0, 3).map((img, idx) => (
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {creatineProduct.images.map((img, idx) => (
                       <button
-                        key={img.fileId}
+                        key={`${img.fileId}-${idx}`}
                         type="button"
                         aria-label={`عرض زاوية ${idx + 1} لمنتج كرياتين`}
                         onClick={() => setCreatineImgIdx(idx)}
                         className={cn(
-                          'h-16 w-16 overflow-hidden rounded-xl border-2 transition-all cursor-pointer',
+                          'h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all cursor-pointer bg-bg-card',
                           idx === creatineImgIdx
                             ? 'border-apex-obsidian opacity-100'
                             : 'border-transparent opacity-60 hover:opacity-100',
                         )}
                       >
-                        <img src={img.url} alt="" className="h-full w-full object-cover" />
+                        <img
+                          src={img.url}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
                       </button>
                     ))}
                   </div>
@@ -257,21 +325,26 @@ export function HomePage() {
                       className="h-full w-full object-cover transition-all duration-500"
                     />
                   </div>
-                  <div className="flex gap-2.5">
-                    {nadureProduct.images.slice(0, 3).map((img, idx) => (
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {nadureProduct.images.map((img, idx) => (
                       <button
-                        key={img.fileId}
+                        key={`${img.fileId}-${idx}`}
                         type="button"
                         aria-label={`عرض زاوية ${idx + 1} لمنتج ناديور`}
                         onClick={() => setNadureImgIdx(idx)}
                         className={cn(
-                          'h-16 w-16 overflow-hidden rounded-xl border-2 transition-all cursor-pointer',
+                          'h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all cursor-pointer bg-bg-card',
                           idx === nadureImgIdx
                             ? 'border-nadure-plum opacity-100'
                             : 'border-transparent opacity-60 hover:opacity-100',
                         )}
                       >
-                        <img src={img.url} alt="" className="h-full w-full object-cover" />
+                        <img
+                          src={img.url}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
                       </button>
                     ))}
                   </div>
@@ -304,20 +377,46 @@ export function HomePage() {
             </section>
           ) : null}
 
-          {/* 4. Campaign Lookbook Bento Gallery (3 Lifestyle Angles) */}
+          {/* 4. Expanded Campaign Lookbook Gallery (Doubled Variety Across Both Products) */}
           <section aria-label="حملة الروتين اليومي" className="space-y-6">
-            <div>
-              <p className="eyebrow-rule text-[11px] font-medium text-ink-muted uppercase">
-                CAMPAIGN LOOKBOOK
-              </p>
-              <h2 className="mt-1.5 text-2xl sm:text-3xl text-ink-primary">
-                <span className="font-semibold">حملة APEX</span>{' '}
-                <span className="font-light text-ink-secondary">في كل لحظة من يومك.</span>
-              </h2>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow-rule text-[11px] font-medium text-ink-muted uppercase">
+                  CAMPAIGN LOOKBOOK
+                </p>
+                <h2 className="mt-1.5 text-2xl sm:text-3xl text-ink-primary">
+                  <span className="font-semibold">حملة APEX</span>{' '}
+                  <span className="font-light text-ink-secondary">في كل لحظة من يومك.</span>
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-border-hairline bg-bg-surface p-1">
+                {[
+                  { id: 'all' as const, label: 'كل الحملة (8)' },
+                  { id: 'creatine' as const, label: 'Creatine (4)' },
+                  { id: 'nadure' as const, label: 'Nadure Drops (4)' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setLookbookFilter(tab.id)}
+                    className={cn(
+                      'rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-medium transition-colors cursor-pointer',
+                      lookbookFilter === tab.id
+                        ? 'bg-apex-obsidian text-bg-commerce'
+                        : 'text-ink-secondary hover:text-ink-primary',
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {LOOKBOOK_CARDS.map((card) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {LOOKBOOK_CARDS.filter(
+                (card) => lookbookFilter === 'all' || card.productTag === lookbookFilter,
+              ).map((card) => (
                 <article
                   key={card.id}
                   className="group overflow-hidden rounded-[22px] border border-border-hairline bg-bg-surface flex flex-col"
@@ -330,10 +429,12 @@ export function HomePage() {
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
                     <div>
-                      <p className="text-[11px] font-medium text-apex-gold-deep">{card.eyebrow}</p>
-                      <h3 className="mt-1 text-base font-semibold text-ink-primary">
+                      <p className="text-[10px] font-semibold tracking-wide text-apex-gold-deep">
+                        {card.eyebrow}
+                      </p>
+                      <h3 className="mt-1 text-sm sm:text-base font-semibold text-ink-primary">
                         {card.title}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">

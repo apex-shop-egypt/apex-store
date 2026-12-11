@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, Award, CheckCircle2, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCart } from '@/contexts/CartContext';
 import { useStoreCatalog } from '@/contexts/StoreCatalogContext';
 import { formatEgp } from '@/utils/currency';
@@ -22,10 +23,25 @@ interface ShowcaseCardItem {
   onAdd: () => void;
 }
 
+interface HeroSlide {
+  id: string;
+  tag: string;
+  title: string;
+  sublabel: string;
+  imageUrl: string;
+  imageAlt: string;
+  priceEgp: number;
+  detailsPath: string;
+  quickAddLabel: string;
+  onQuickAdd: () => void;
+}
+
 export function HeroScrollyStage() {
   const prefersReduced = useReducedMotion();
   const { addProduct, addOfferBundle } = useCart();
   const { products, offers } = useStoreCatalog();
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [autoCyclePaused, setAutoCyclePaused] = useState(false);
 
   const creatine =
     products.find((p) => p.productId === 'prod-creatine-oneshot' || p.slug.includes('creatine')) ??
@@ -34,6 +50,55 @@ export function HeroScrollyStage() {
     products.find((p) => p.productId === 'prod-nadure-drops' || p.slug.includes('nadure')) ??
     products[1];
   const bundle = offers[0];
+
+  const heroSlides: HeroSlide[] = [
+    {
+      id: 'creatine-hero',
+      tag: 'CREATINE ONE SHOT · 15×5g',
+      title: 'أكياس 5 جم جاهزة في جيبك',
+      sublabel: 'كرياتين مونوهيدرات ميكرونايزد نقي 100% بدون سكوب أو فوضى',
+      imageUrl: '/campaign/hero-creatine-clean-luxury.jpg',
+      imageAlt: 'عبوة وأكياس APEX Creatine One Shot على الحجر البيج الدافئ',
+      priceEgp: creatine?.priceEgp ?? 400,
+      detailsPath: `/products/${creatine?.slug ?? 'apex-creatine-one-shot'}`,
+      quickAddLabel: `أضف Creatine · ${formatEgp(creatine?.priceEgp ?? 400)}`,
+      onQuickAdd: () => addProduct(creatine?.productId ?? 'prod-creatine-oneshot', 1),
+    },
+    {
+      id: 'nadure-hero',
+      tag: 'NADURE DROPS · 300 نقطة',
+      title: 'قطرة تحلية بلا سعرات أو مرارة',
+      sublabel: 'سكرالوز سائل للقهوة والدايت والكيتو في عبوة 15 مل اقتصادية',
+      imageUrl: '/campaign/camp-nadure-macro-dropper.jpg',
+      imageAlt: 'قطرة Nadure النقية أثناء تحلية القهوة على خلفية بيج دافئة',
+      priceEgp: nadure?.priceEgp ?? 250,
+      detailsPath: `/products/${nadure?.slug ?? 'nadure-liquid-drops'}`,
+      quickAddLabel: `أضف Nadure · ${formatEgp(nadure?.priceEgp ?? 250)}`,
+      onQuickAdd: () => addProduct(nadure?.productId ?? 'prod-nadure-drops', 1),
+    },
+    {
+      id: 'bundle-hero',
+      tag: 'BUNDLE · وفر 200 ج.م',
+      title: 'باكدج الشهر الكامل (30 شوت)',
+      sublabel: 'عبوتان Creatine One Shot تكفيان 30 يوماً متواصلة بأوفر سعر',
+      imageUrl: bundle?.imageUrl ?? '/campaign/bundle-two-boxes-vip.png',
+      imageAlt: 'باكدج الشهر الكامل عبوتين APEX Creatine One Shot',
+      priceEgp: bundle?.discountedPriceEgp ?? 600,
+      detailsPath: '/shop?filter=bundles',
+      quickAddLabel: `اطلب الباكدج · ${formatEgp(bundle?.discountedPriceEgp ?? 600)}`,
+      onQuickAdd: () => addOfferBundle(bundle?.offerId ?? 'offer-creatine-bundle', 1),
+    },
+  ];
+
+  useEffect(() => {
+    if (prefersReduced || autoCyclePaused) return;
+    const timer = window.setInterval(() => {
+      setActiveSlideIdx((idx) => (idx + 1) % heroSlides.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [prefersReduced, autoCyclePaused, heroSlides.length]);
+
+  const activeSlide = heroSlides[activeSlideIdx] ?? heroSlides[0];
 
   const trioItems: ShowcaseCardItem[] = [
     {
@@ -87,61 +152,60 @@ export function HeroScrollyStage() {
 
   return (
     <div className="bg-bg-commerce border-b border-border-hairline">
-      {/* 1. High-Impact Editorial Brand Opening Hook (120fps GPU, Zero Scroll Trap) */}
+      {/* 1. Conversion-First Editorial Opening Hook (Copy Above Fold on Mobile, Interactive Gallery Stage) */}
       <section
         aria-label="افتتاحية متجر APEX"
-        className="relative overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16"
+        className="relative overflow-hidden pt-20 sm:pt-26 pb-10 sm:pb-14"
       >
-        {/* Subtle Warm Atmospheric Radial Accent */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 start-[-10%] h-[420px] w-[420px] rounded-full bg-apex-gold/12 blur-3xl"
+          className="pointer-events-none absolute -top-24 start-[-10%] h-[380px] w-[380px] rounded-full bg-apex-gold/12 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-12 items-center">
-            {/* Editorial Brand Hook Copy */}
+        <div className="relative mx-auto max-w-[1180px] px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-7 lg:gap-12 items-center">
+            {/* Editorial Copy FIRST on both Mobile and Desktop so hook hits immediately above the fold */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-6 order-2 lg:order-1"
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-4 sm:space-y-5 order-1"
             >
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-apex-bronze/30 bg-creatine-tint/80 px-3.5 py-1.5 text-[11px] font-semibold text-apex-gold-deep">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-apex-bronze/35 bg-creatine-tint/85 px-3 py-1.5 text-[11px] font-semibold text-apex-gold-deep">
                 <ShieldCheck className="h-3.5 w-3.5 text-apex-bronze shrink-0" />
                 <span>نقاء مخبري معتمد 100% · تقرير #87260211890</span>
               </div>
 
-              <h1 className="text-[36px] sm:text-5xl lg:text-[58px] leading-[1.08] tracking-[-0.025em] text-ink-primary">
+              <h1 className="text-[32px] sm:text-5xl lg:text-[56px] leading-[1.1] tracking-[-0.025em] text-ink-primary">
                 <span className="font-semibold block">طاقتك الصافية،</span>
                 <span className="font-light text-ink-secondary block mt-1">
                   بدون سكوب. بدون سكر.
                 </span>
               </h1>
 
-              <p className="max-w-[46ch] text-sm sm:text-base lg:text-[17px] leading-relaxed text-ink-secondary">
+              <p className="max-w-[46ch] text-[13px] sm:text-base lg:text-[17px] leading-relaxed text-ink-secondary">
                 مكملات ذكية مصممة ليومك السريع في الجيم والشغل:{' '}
                 <strong className="font-semibold text-ink-primary">أكياس كرياتين 5 جم</strong> جاهزة
                 في جيبك مع <strong className="font-semibold text-ink-primary">قطرات Nadure</strong>{' '}
                 الخالية من السعرات — بأعلى نقاء ومذاق متوازن بدون أي تنازلات.
               </p>
 
-              {/* Strong Hook Actions */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              {/* High-Clarity Hook Actions */}
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => addOfferBundle(bundle?.offerId ?? 'offer-creatine-bundle', 1)}
-                  className="inline-flex items-center gap-2 rounded-full bg-apex-obsidian px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-bg-commerce shadow-[0_14px_30px_rgba(20,18,16,0.16)] transition-all duration-150 hover:bg-apex-charcoal active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-apex-obsidian px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-bg-commerce shadow-[0_14px_30px_rgba(20,18,16,0.16)] transition-all duration-150 hover:bg-apex-charcoal active:scale-[0.98] cursor-pointer"
                 >
-                  <Sparkles className="h-4 w-4 text-apex-gold" />
+                  <Sparkles className="h-4 w-4 text-apex-gold shrink-0" />
                   <span>اطلب باكدج الشهر · {formatEgp(bundle?.discountedPriceEgp ?? 600)}</span>
                 </button>
 
                 <a
                   href="#flagship-trio"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-bg-surface px-5 py-3.5 text-xs sm:text-sm font-medium text-ink-primary hover:bg-white transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border-hairline bg-bg-surface px-4 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-medium text-ink-primary hover:bg-white transition-colors"
                 >
-                  <span>تصفح المنتجات</span>
+                  <span>استكشف المنتجات</span>
                   <ArrowDown className="h-3.5 w-3.5 text-ink-secondary" />
                 </a>
 
@@ -154,8 +218,8 @@ export function HeroScrollyStage() {
                 </a>
               </div>
 
-              {/* Concise Conversion Trust Bar */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-border-hairline pt-5 text-[11px] sm:text-xs text-ink-secondary">
+              {/* Clean Conversion Trust Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-border-hairline pt-4 text-[11px] sm:text-xs text-ink-secondary">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                   <span>نقاء 100% وخالٍ من الشوائب</span>
@@ -171,41 +235,93 @@ export function HeroScrollyStage() {
               </div>
             </motion.div>
 
-            {/* Studio Visual Anchor */}
+            {/* Unobstructed Interactive Editorial Stage (3 Hero Shots, Clean Controls BELOW Image) */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="relative order-1 lg:order-2"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="order-2 space-y-3"
+              onMouseEnter={() => setAutoCyclePaused(true)}
+              onMouseLeave={() => setAutoCyclePaused(false)}
             >
-              <div className="relative aspect-[4/3.6] sm:aspect-[4/3.8] overflow-hidden rounded-[30px] border border-border-hairline bg-bg-card shadow-[0_26px_70px_rgba(22,20,18,0.10)]">
-                <img
-                  src="/campaign/hero-creatine-studio.png"
-                  alt="عبوة وأكياس APEX Creatine One Shot الفاخرة"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 via-black/15 to-transparent"
-                />
-                <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FCFBF9]/92 backdrop-blur-md px-4 py-3 border border-white/60 shadow-sm">
-                  <div>
-                    <p className="text-[10px] font-semibold text-apex-gold-deep uppercase tracking-wider">
-                      CERTIFIED FORMULA
+              {/* Clean Studio Frame — Zero text boxes blocking the product sachets or bottle */}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[26px] sm:rounded-[30px] border border-border-hairline bg-bg-card shadow-[0_24px_60px_rgba(22,20,18,0.10)]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeSlide.id}
+                    src={activeSlide.imageUrl}
+                    alt={activeSlide.imageAlt}
+                    fetchPriority={activeSlideIdx === 0 ? 'high' : undefined}
+                    decoding="async"
+                    initial={prefersReduced ? false : { opacity: 0.25, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={prefersReduced ? undefined : { opacity: 0.25 }}
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                    className="h-full w-full object-cover"
+                  />
+                </AnimatePresence>
+
+                <span className="absolute top-3.5 start-3.5 rounded-full bg-[#FCFBF9]/90 backdrop-blur-md px-3 py-1 text-[10px] font-semibold tracking-wider text-apex-gold-deep border border-border-hairline uppercase">
+                  {activeSlide.tag}
+                </span>
+              </div>
+
+              {/* Clean Gallery Control Bar BELOW image (never overlaps product packaging) */}
+              <div className="rounded-[20px] border border-border-hairline bg-bg-surface p-3 sm:p-3.5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs sm:text-sm font-semibold text-ink-primary truncate">
+                      {activeSlide.title}
                     </p>
-                    <p className="text-xs sm:text-sm font-semibold text-ink-primary">
-                      5 جم كرياتين مونوهيدرات نقي في كل كيس
+                    <p className="text-[11px] text-ink-secondary truncate">
+                      {activeSlide.sublabel}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => addProduct(creatine?.productId ?? 'prod-creatine-oneshot', 1)}
-                    className="rounded-full bg-apex-obsidian px-4 py-1.5 text-[11px] font-semibold text-bg-commerce hover:bg-apex-charcoal cursor-pointer"
-                  >
-                    + {formatEgp(creatine?.priceEgp ?? 400)}
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <Link
+                      to={activeSlide.detailsPath}
+                      className="rounded-full border border-border-hairline bg-white px-3 py-1.5 text-[11px] font-medium text-ink-primary hover:bg-bg-card whitespace-nowrap"
+                    >
+                      التفاصيل
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={activeSlide.onQuickAdd}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-apex-obsidian px-3.5 py-1.5 text-[11px] font-semibold text-bg-commerce hover:bg-apex-charcoal cursor-pointer whitespace-nowrap"
+                    >
+                      <ShoppingBag className="h-3 w-3 text-apex-gold" />
+                      <span>{activeSlide.quickAddLabel}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 3 Thumbnail Switcher Strip */}
+                <div className="grid grid-cols-3 gap-2 pt-1 border-t border-border-hairline">
+                  {heroSlides.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => {
+                        setAutoCyclePaused(true);
+                        setActiveSlideIdx(idx);
+                      }}
+                      className={cn(
+                        'flex items-center gap-2 rounded-xl border p-1.5 text-start transition-all cursor-pointer',
+                        idx === activeSlideIdx
+                          ? 'border-apex-obsidian bg-white shadow-xs'
+                          : 'border-transparent bg-bg-commerce/70 opacity-75 hover:opacity-100',
+                      )}
+                    >
+                      <img
+                        src={slide.imageUrl}
+                        alt=""
+                        className="h-9 w-11 shrink-0 rounded-lg object-cover bg-bg-card"
+                      />
+                      <span className="min-w-0 flex-1 truncate text-[10px] sm:text-[11px] font-semibold text-ink-primary">
+                        {idx === 0 ? 'Creatine' : idx === 1 ? 'Nadure' : 'باكدج الشهر'}
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </div>
             </motion.div>
@@ -217,7 +333,7 @@ export function HeroScrollyStage() {
       <section
         id="flagship-trio"
         aria-label="المنتجات والباقة الأساسية"
-        className="mx-auto max-w-[1160px] px-5 sm:px-8 pb-12 sm:pb-14 pt-2 space-y-5"
+        className="mx-auto max-w-[1180px] px-4 sm:px-8 pb-12 sm:pb-14 pt-2 space-y-5"
       >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -251,24 +367,33 @@ export function HeroScrollyStage() {
               <div>
                 <Link
                   to={item.detailsPath}
-                  className="block aspect-[4/3] overflow-hidden bg-bg-card"
+                  className="relative block aspect-[4/3.1] overflow-hidden bg-bg-card"
                 >
                   <img
                     src={item.imageUrl}
                     alt={item.imageAlt}
-                    loading="eager"
-                    decoding="async"
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
+                  <span
+                    className={cn(
+                      'absolute top-3 start-3 rounded-full px-3 py-1 text-[10px] font-semibold backdrop-blur-xs',
+                      item.highlight
+                        ? 'bg-apex-obsidian text-apex-gold'
+                        : 'bg-white/90 text-ink-primary',
+                    )}
+                  >
+                    {item.badge}
+                  </span>
                 </Link>
 
-                <div className="p-5 space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-semibold text-apex-gold-deep">{item.badge}</span>
-                    <span className="font-sans text-ink-muted">{item.stepNum}</span>
+                <div className="p-5 pb-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-ink-muted">
+                    <span>{item.stepNum}</span>
+                    <span>APEX EGYPT</span>
                   </div>
                   <Link to={item.detailsPath} className="block">
-                    <h3 className="text-base sm:text-lg font-semibold text-ink-primary group-hover:text-apex-gold-deep transition-colors">
+                    <h3 className="text-lg font-semibold text-ink-primary hover:underline">
                       {item.title}
                     </h3>
                   </Link>

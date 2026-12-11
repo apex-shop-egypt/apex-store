@@ -17,6 +17,18 @@ export function resolveCatalogMediaUrl(rawUrl?: string | null): string {
     const base = getApiBaseUrl();
     return base ? `${base}${url}` : url;
   }
+  const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{8,})/);
+  if (driveFileMatch?.[1]) {
+    const base = getApiBaseUrl();
+    return base
+      ? `${base}/api/v1/media/${driveFileMatch[1]}`
+      : `/api/v1/media/${driveFileMatch[1]}`;
+  }
+  const driveIdMatch = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]{8,})/);
+  if (driveIdMatch?.[1]) {
+    const base = getApiBaseUrl();
+    return base ? `${base}/api/v1/media/${driveIdMatch[1]}` : `/api/v1/media/${driveIdMatch[1]}`;
+  }
   return url;
 }
 

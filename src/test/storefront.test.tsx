@@ -97,12 +97,28 @@ describe('APEX Storefront Phase 2 Journeys', () => {
     ord.unmount();
   });
 
-  it('renders strong opening hero hook, 3-product essentials trio, and Spam folder guidance on /auth/register', () => {
+  it('renders strong opening hero hook, interactive campaign switcher, lookbook filters, and Spam folder guidance', () => {
     const home = renderStorefront('/');
     expect(screen.getByRole('heading', { name: /طاقتك الصافية/i })).toBeInTheDocument();
     expect(screen.getAllByText(/المجموعة الأساسية/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Nadure Drops/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/باكدج الشهر الكامل/i).length).toBeGreaterThan(0);
+
+    // Hero slide switcher switches cleanly to Nadure highlight
+    fireEvent.click(screen.getByRole('button', { name: /^Nadure$/i }));
+    expect(screen.getByText(/قطرة تحلية بلا سعرات أو مرارة/i)).toBeInTheDocument();
+
+    // Doubled 8-photo Campaign Lookbook + filters work
+    expect(screen.getByRole('button', { name: /كل الحملة \(8\)/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Nadure Drops \(4\)/i }));
+    expect(screen.getByText(/قهوتك المثلجة بطعم السكر بلا سعرات/i)).toBeInTheDocument();
+
+    // Header exposes clear Profile CTA and opens/closes Mobile Sidebar drawer
+    expect(screen.getByRole('link', { name: /حسابي/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /فتح القائمة الجانبية/i }));
+    expect(screen.getByRole('dialog', { name: /القائمة الجانبية للمتجر/i })).toBeInTheDocument();
+    expect(screen.getByText(/طلباتي وتتبّع الشحن/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /إغلاق القائمة الجانبية/i }));
     home.unmount();
 
     const auth = renderStorefront('/auth/register');
@@ -111,12 +127,15 @@ describe('APEX Storefront Phase 2 Journeys', () => {
     auth.unmount();
   });
 
-  it('resolves catalog proxy image URLs cleanly alongside static campaign assets', () => {
-    expect(resolveCatalogMediaUrl('/campaign/hero-creatine-studio.png')).toBe(
-      '/campaign/hero-creatine-studio.png',
+  it('resolves catalog proxy image URLs and Google Drive URLs cleanly alongside static campaign assets', () => {
+    expect(resolveCatalogMediaUrl('/campaign/hero-creatine-clean-luxury.jpg')).toBe(
+      '/campaign/hero-creatine-clean-luxury.jpg',
     );
     expect(resolveCatalogMediaUrl('/api/v1/media/file123456')).toMatch(
       /\/api\/v1\/media\/file123456$/,
+    );
+    expect(resolveCatalogMediaUrl('https://drive.google.com/file/d/abcDEF123456/view')).toMatch(
+      /\/api\/v1\/media\/abcDEF123456$/,
     );
   });
 });
