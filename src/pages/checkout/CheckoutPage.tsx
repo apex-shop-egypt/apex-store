@@ -156,6 +156,18 @@ export function CheckoutPage() {
       setFormError('يرجى إكمال بيانات عنوان الشحن بالكامل.');
       return;
     }
+    if (recipientName.trim().length < 2) {
+      setFormError('يرجى كتابة اسم المستلم (حرفان على الأقل).');
+      return;
+    }
+    if (city.trim().length < 2) {
+      setFormError('يرجى كتابة اسم المدينة أو المنطقة (حرفان على الأقل).');
+      return;
+    }
+    if (streetAddress.trim().length < 4) {
+      setFormError('يرجى كتابة عنوان الشارع بالتفصيل (4 أحرف على الأقل).');
+      return;
+    }
     if (
       governorate === BENI_SUEF_GOVERNORATE &&
       shippingZone !== 'BENI_SUEF_WEST' &&

@@ -54,10 +54,14 @@ export async function fetchCheckoutQuoteFromApi(input: {
   const json = (await res.json().catch(() => null)) as {
     ok?: boolean;
     quote?: QuoteApiResult;
-    error?: { message?: string };
+    error?: { message?: string; messageAr?: string };
   } | null;
   if (!res.ok || !json?.ok || !json.quote) {
-    throw new Error(json?.error?.message || 'تعذر التحقق من الأسعار والكوبون من الخادم.');
+    throw new Error(
+      json?.error?.messageAr ||
+        json?.error?.message ||
+        'تعذر التحقق من الأسعار والكوبون من الخادم.',
+    );
   }
   return json.quote;
 }
@@ -95,7 +99,8 @@ export async function submitOrderToWorkersApi(
     throw new Error('يرجى تسجيل الدخول أولاً لإتمام الطلب.');
   }
 
-  const idToken = await currentUser.getIdToken();
+  // Force refresh ID token so email verification status & custom claims are always up to date
+  const idToken = await currentUser.getIdToken(true);
   const payload = {
     lines: input.lines,
     couponCode: input.couponCode,
@@ -137,11 +142,15 @@ export async function submitOrderToWorkersApi(
     ok?: boolean;
     messageAr?: string;
     order?: Order;
-    error?: { message?: string };
+    error?: { message?: string; messageAr?: string };
   } | null;
 
   if (!res.ok || !json?.ok || !json.order) {
-    throw new Error(json?.error?.message || 'تعذر تسجيل الطلب حالياً. تأكد من الاتصال بالإنترنت.');
+    throw new Error(
+      json?.error?.messageAr ||
+        json?.error?.message ||
+        'تعذر تسجيل الطلب حالياً. تأكد من الاتصال بالإنترنت.',
+    );
   }
 
   return {

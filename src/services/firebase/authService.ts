@@ -115,6 +115,10 @@ export async function refreshCurrentUserVerification(): Promise<boolean> {
   const { auth } = getFirebaseClients();
   if (!auth.currentUser) return false;
   await reload(auth.currentUser);
+  if (auth.currentUser.emailVerified) {
+    // Force-refresh JWT so Cloudflare Workers immediately sees email_verified: true
+    await auth.currentUser.getIdToken(true);
+  }
   return auth.currentUser.emailVerified;
 }
 
