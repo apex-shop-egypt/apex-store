@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Readex Pro', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Readex Pro', 'Inter', sans-serif;
+
+  /* Unified Luxury Chromatic Hierarchy */
+  --color-bg-commerce: #f7f4ef; /* Warm Alabaster Linen */
+  --color-bg-surface: #fcfbf9; /* Elevated Warm Ivory */
+  --color-bg-card: #efeae2; /* Unified Warm Limestone Cyclorama */
+
+  --color-apex-obsidian: #141210; /* Deep Espresso-Obsidian */
+  --color-apex-charcoal: #221e1b; /* Soft Espresso Hover */
+  --color-apex-bronze: #b8862d; /* Burnished Champagne-Bronze (Light surfaces) */
+  --color-apex-gold: #d8b35a; /* Soft Champagne Highlight (Dark surfaces only) */
+  --color-apex-gold-deep: #8c6218; /* High-contrast Bronze Ink */
+
+  --color-ink-primary: #161412;
+  --color-ink-secondary: #57524c;
+  --color-ink-muted: #8a837b;
+  --color-border-hairline: rgba(22, 20, 18, 0.09);
+
+  /* Tonal Product Aura Tokens (Muted & Harmonious) */
+  --color-nadure-plum: #6d2882;
+  --color-nadure-tint: #f6eef9;
+  --color-creatine-tint: #f7efe0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-commerce);
+    color: var(--color-ink-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-apex-bronze);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature Floating Glassmorphic Pill Navbar (Skill Section 7.1 & 8.6) */
+.pill-nav-glass {
+  background: rgba(252, 251, 249, 0.84);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 10px 32px rgba(20, 18, 16, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Eyebrow Signature with Leading Hairline Rule (Skill Section 5) */
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.12em;
+}
+
+.eyebrow-rule::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+/* Per-Line Masked Vertical Clip Reveal (Skill Section 8.6) */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.line-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* Feathered Curtain Transition Over Sticky Canvas -> #F7F4EF */
+.commerce-curtain {
+  position: relative;
+  z-index: 10;
+  margin-top: -140px;
+  padding-top: 140px;
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 244, 239, 0) 0%,
+    rgba(247, 244, 239, 0.88) 95px,
+    #f7f4ef 140px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .commerce-curtain {
+    margin-top: 0;
+    padding-top: 48px;
+    background: #f7f4ef;
+  }
+}
